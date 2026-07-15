@@ -148,20 +148,146 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImage = document.getElementById("galleryLightboxImage");
   const lightboxCaption = document.getElementById("galleryLightboxTitle");
   const galleryViewButtons = document.querySelectorAll(".gallery-view");
+  const albumCollections = document.querySelectorAll(".album-collection");
 
-  if (lightboxElement && lightboxImage && lightboxCaption && galleryViewButtons.length) {
+  if (lightboxElement && lightboxImage && lightboxCaption) {
     const lightbox = bootstrap.Modal.getOrCreateInstance(lightboxElement);
+    const showLightbox = (source, alt, caption) => {
+      lightboxImage.src = source;
+      lightboxImage.alt = alt;
+      lightboxCaption.textContent = caption;
+      lightbox.show();
+    };
 
     galleryViewButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const cardImage = button.closest(".gallery-card").querySelector("img");
-        lightboxImage.src = button.dataset.gallerySrc;
-        lightboxImage.alt = cardImage.alt;
-        lightboxCaption.textContent = button.dataset.galleryCaption;
-        lightbox.show();
+        showLightbox(button.dataset.gallerySrc, cardImage.alt, button.dataset.galleryCaption);
       });
     });
+
   }
+
+  const albumViewerElement = document.getElementById("albumViewer");
+  const albumViewerTitle = document.getElementById("albumViewerTitle");
+  const albumViewerImage = document.getElementById("albumViewerImage");
+  const albumViewerCaption = document.getElementById("albumViewerCaption");
+  const albumViewerCounter = document.getElementById("albumViewerCounter");
+  const albumViewerDots = document.getElementById("albumViewerDots");
+  const albumPrevious = document.getElementById("albumPrevious");
+  const albumNext = document.getElementById("albumNext");
+  const albumSlider = document.getElementById("albumSlider");
+  const albumViewer = albumViewerElement ? bootstrap.Modal.getOrCreateInstance(albumViewerElement) : null;
+  let currentAlbumItems = [];
+  let currentAlbumIndex = 0;
+  let albumTouchStartX = 0;
+
+  const renderAlbumSlide = (animate = true) => {
+    if (!currentAlbumItems.length) return;
+    const item = currentAlbumItems[currentAlbumIndex];
+
+    const updateSlide = () => {
+      albumViewerImage.src = item.source;
+      albumViewerImage.alt = item.alt;
+      albumViewerCaption.textContent = item.caption;
+      albumViewerCounter.textContent = `${currentAlbumIndex + 1} / ${currentAlbumItems.length}`;
+      albumViewerDots.querySelectorAll(".album-slide-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentAlbumIndex);
+        dot.setAttribute("aria-current", index === currentAlbumIndex ? "true" : "false");
+      });
+      window.requestAnimationFrame(() => albumViewerImage.classList.remove("is-changing"));
+    };
+
+    if (!animate) {
+      updateSlide();
+      return;
+    }
+
+    albumViewerImage.classList.add("is-changing");
+    const imageLoader = new Image();
+    imageLoader.addEventListener("load", updateSlide, { once: true });
+    imageLoader.src = item.source;
+  };
+
+  const moveAlbumSlide = (direction) => {
+    if (currentAlbumItems.length < 2) return;
+    currentAlbumIndex = (currentAlbumIndex + direction + currentAlbumItems.length) % currentAlbumItems.length;
+    renderAlbumSlide();
+  };
+
+  albumPrevious?.addEventListener("click", () => moveAlbumSlide(-1));
+  albumNext?.addEventListener("click", () => moveAlbumSlide(1));
+
+  albumViewerElement?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") moveAlbumSlide(-1);
+    if (event.key === "ArrowRight") moveAlbumSlide(1);
+  });
+
+  albumSlider?.addEventListener("touchstart", (event) => {
+    albumTouchStartX = event.touches[0].clientX;
+  }, { passive: true });
+
+  albumSlider?.addEventListener("touchend", (event) => {
+    const distance = event.changedTouches[0].clientX - albumTouchStartX;
+    if (Math.abs(distance) > 50) moveAlbumSlide(distance > 0 ? -1 : 1);
+  }, { passive: true });
+
+  albumCollections.forEach((collection) => {
+    const featuredImage = collection.querySelector(".album-featured-image");
+    const thumbnails = collection.querySelectorAll(".album-thumbnail");
+    const openButton = collection.querySelector(".album-open");
+    const collectionTitle = collection.querySelector(".album-copy h2").textContent;
+
+    thumbnails.forEach((thumbnail) => {
+      thumbnail.addEventListener("click", () => {
+        if (thumbnail.classList.contains("active")) return;
+
+        featuredImage.classList.add("is-switching");
+        const imageLoader = new Image();
+        imageLoader.addEventListener("load", () => {
+          featuredImage.src = thumbnail.dataset.albumSrc;
+          featuredImage.alt = thumbnail.dataset.albumAlt;
+          featuredImage.classList.remove("is-switching");
+        }, { once: true });
+        imageLoader.src = thumbnail.dataset.albumSrc;
+
+        thumbnails.forEach((item) => {
+          const isActive = item === thumbnail;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      });
+    });
+
+    openButton.addEventListener("click", () => {
+      if (!albumViewer || !albumViewerImage || !albumViewerTitle || !albumViewerDots) return;
+
+      albumViewerTitle.textContent = collectionTitle;
+      currentAlbumItems = [...thumbnails].map((thumbnail) => ({
+        source: thumbnail.dataset.albumSrc,
+        alt: thumbnail.dataset.albumAlt,
+        caption: thumbnail.dataset.albumCaption
+      }));
+      currentAlbumIndex = [...thumbnails].findIndex((thumbnail) => thumbnail.classList.contains("active"));
+      if (currentAlbumIndex < 0) currentAlbumIndex = 0;
+
+      const dots = currentAlbumItems.map((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `album-slide-dot${index === currentAlbumIndex ? " active" : ""}`;
+        dot.setAttribute("aria-label", `Go to album photo ${index + 1}`);
+        dot.addEventListener("click", () => {
+          currentAlbumIndex = index;
+          renderAlbumSlide();
+        });
+        return dot;
+      });
+
+      albumViewerDots.replaceChildren(...dots);
+      renderAlbumSlide(false);
+      albumViewer.show();
+    });
+  });
 
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");

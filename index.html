@@ -116,6 +116,56 @@
       </div>
     </section>
 
+    <section class="album-section section-pad" id="albums" aria-labelledby="album-title">
+      <div class="container site-container">
+        <header class="album-heading reveal-up">
+          <p class="section-kicker centered" id="album-title">Album Collection</p>
+        </header>
+
+        <div class="album-grid">
+          <article class="album-collection reveal-up" data-album="boat">
+            <div class="album-feature">
+              <img class="album-featured-image" src="assets/album-boat1.jpg" alt="Bayu Bernas fishing boat moored beside the jetty" width="1280" height="960" loading="lazy">
+              <div class="album-feature-overlay" aria-hidden="true"></div>
+              <div class="album-copy">
+                <h2>Boat Collection</h2>
+                <span class="album-mark" aria-hidden="true"><b></b><i class="bi bi-stars"></i></span>
+                <p>Explore our premium fleet built for comfort, power, and the ultimate fishing experience.</p>
+                <button class="album-open" type="button">View Album <i class="bi bi-images" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="album-thumbnails" aria-label="Boat collection photos">
+              <button class="album-thumbnail active" type="button" data-album-src="assets/album-boat1.jpg" data-album-caption="Boat Collection — Premium fishing boat" data-album-alt="Bayu Bernas fishing boat moored beside the jetty" aria-label="Show boat photo 1" aria-pressed="true"><img src="assets/album-boat1.jpg" alt="" width="1280" height="960" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-boat2.jpg" data-album-caption="Boat Collection — Twin-engine stern" data-album-alt="Twin-engine stern of the Bayu Bernas fishing boat" aria-label="Show boat photo 2" aria-pressed="false"><img src="assets/album-boat2.jpg" alt="" width="900" height="1200" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-boat3.jpg" data-album-caption="Boat Collection — Spacious fishing deck" data-album-alt="Spacious passenger and fishing deck aboard the boat" aria-label="Show boat photo 3" aria-pressed="false"><img src="assets/album-boat3.jpg" alt="" width="1280" height="960" loading="lazy"></button>
+            </div>
+          </article>
+
+          <article class="album-collection reveal-up" data-delay="100" data-album="villa">
+            <div class="album-feature">
+              <img class="album-featured-image" src="assets/album-villa1.jpg" alt="Traditional timber Bayu Bernas beach villas" width="941" height="453" loading="lazy">
+              <div class="album-feature-overlay" aria-hidden="true"></div>
+              <div class="album-copy">
+                <h2>Villa Collection</h2>
+                <span class="album-mark" aria-hidden="true"><b></b><i class="bi bi-stars"></i></span>
+                <p>Relax and unwind in our comfortable beach villa with modern amenities and serene sea views.</p>
+                <button class="album-open" type="button">View Album <i class="bi bi-images" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="album-thumbnails" aria-label="Villa collection photos">
+              <button class="album-thumbnail active" type="button" data-album-src="assets/album-villa1.jpg" data-album-caption="Villa Collection — Traditional timber villas" data-album-alt="Traditional timber Bayu Bernas beach villas" aria-label="Show villa photo 1" aria-pressed="true"><img src="assets/album-villa1.jpg" alt="" width="941" height="453" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa2.jpg" data-album-caption="Villa Collection — Open-air dining area" data-album-alt="Open-air dining and lounge area at Bayu Bernas" aria-label="Show villa photo 2" aria-pressed="false"><img src="assets/album-villa2.jpg" alt="" width="1428" height="1071" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa3.jpg" data-album-caption="Villa Collection — Beachfront swimming pool" data-album-alt="Long swimming pool overlooking the beach" aria-label="Show villa photo 3" aria-pressed="false"><img src="assets/album-villa3.jpg" alt="" width="1600" height="1200" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa4.jpg" data-album-caption="Villa Collection — Pool and sea view" data-album-alt="Pool terrace with timber villas and sea view" aria-label="Show villa photo 4" aria-pressed="false"><img src="assets/album-villa4.jpg" alt="" width="1600" height="1200" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa5.jpg" data-album-caption="Villa Collection — Comfortable family room" data-album-alt="Bright family bedroom with neatly prepared beds" aria-label="Show villa photo 5" aria-pressed="false"><img src="assets/album-villa5.jpg" alt="" width="1600" height="996" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa6.jpg" data-album-caption="Villa Collection — Private bathroom" data-album-alt="Clean modern private bathroom" aria-label="Show villa photo 6" aria-pressed="false"><img src="assets/album-villa6.jpg" alt="" width="1600" height="1200" loading="lazy"></button>
+              <button class="album-thumbnail" type="button" data-album-src="assets/album-villa7.jpg" data-album-caption="Villa Collection — Timber guest room" data-album-alt="Warm timber guest room with two beds" aria-label="Show villa photo 7" aria-pressed="false"><img src="assets/album-villa7.jpg" alt="" width="1280" height="960" loading="lazy"></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="gallery-section section-pad" id="gallery" aria-labelledby="gallery-title">
       <div class="gallery-pattern" aria-hidden="true"></div>
       <div class="container-fluid gallery-shell">
@@ -213,6 +263,34 @@
           <img id="galleryLightboxImage" src="assets/gallery1.jpg" alt="" width="1000" height="1500">
         </div>
         <div class="lightbox-caption" id="galleryLightboxTitle">Gallery photo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade album-viewer" id="albumViewer" tabindex="-1" aria-labelledby="albumViewerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span>Bayu Bernas Beach Villa</span>
+            <h2 class="modal-title" id="albumViewerTitle">Album Collection</h2>
+          </div>
+          <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Close album"></button>
+        </div>
+        <div class="modal-body">
+          <div class="album-slider" id="albumSlider">
+            <button class="album-slide-arrow previous" id="albumPrevious" type="button" aria-label="View previous album photo"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <div class="album-slide-frame">
+              <img id="albumViewerImage" src="assets/album-boat1.jpg" alt="" width="1280" height="960">
+            </div>
+            <button class="album-slide-arrow next" id="albumNext" type="button" aria-label="View next album photo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <div class="album-slide-details">
+            <p id="albumViewerCaption">Album photo</p>
+            <span id="albumViewerCounter">1 / 1</span>
+          </div>
+          <div class="album-slide-dots" id="albumViewerDots" aria-label="Album photo position"></div>
+        </div>
       </div>
     </div>
   </div>
