@@ -19,10 +19,27 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      if (window.innerWidth < 992 && navCollapseElement.classList.contains("show")) {
-        bootstrap.Collapse.getOrCreateInstance(navCollapseElement).hide();
-      }
+    link.addEventListener("click", (event) => {
+      const targetHash = link.getAttribute("href");
+      const targetSection = targetHash?.startsWith("#")
+        ? document.getElementById(targetHash.slice(1))
+        : null;
+      const isOpenMobileMenu = window.innerWidth < 992
+        && navCollapseElement?.classList.contains("show");
+
+      if (!isOpenMobileMenu || !targetSection) return;
+
+      event.preventDefault();
+      navCollapseElement.addEventListener("hidden.bs.collapse", () => {
+        document.body.classList.remove("nav-open");
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (window.location.hash !== targetHash) {
+          window.history.pushState(null, "", targetHash);
+        }
+      }, { once: true });
+
+      bootstrap.Collapse.getOrCreateInstance(navCollapseElement).hide();
     });
   });
 
