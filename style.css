@@ -318,7 +318,7 @@ a {
 .hero-copy h1 {
   margin: 0;
   color: var(--white);
-  font-size: clamp(48px, 5vw, 70px);
+  font-size: clamp(44px, 4.5vw, 62px);
   font-weight: 800;
   line-height: 1.03;
   text-transform: uppercase;
@@ -404,6 +404,18 @@ a {
   height: 50px;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+}
+
+.feature-icon svg {
+  width: 58px;
+  height: 58px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
 }
 
 .feature-item h2 {
@@ -572,8 +584,8 @@ a {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% -20%, rgba(212, 166, 74, 0.09), transparent 35%),
-    #f8fafc;
+    radial-gradient(circle at 100% 50%, rgba(255, 255, 255, 0.34), transparent 50%),
+    linear-gradient(135deg, var(--navy-deep) 0%, var(--ocean) 100%);
 }
 
 .album-section.section-pad {
@@ -587,6 +599,7 @@ a {
 
 .album-heading .section-kicker {
   margin-bottom: 0;
+  color: var(--white);
   font-size: 14px;
 }
 
@@ -1495,7 +1508,7 @@ textarea.form-control {
   }
 
   .hero-copy h1 {
-    font-size: 52px;
+    font-size: 50px;
   }
 
   .feature-panel {
