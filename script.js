@@ -141,24 +141,111 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   if (track && dotsContainer) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoSlideSpeed = 12;
+    let autoSlideFrame;
+    let restartTimer;
+    let previousFrameTime;
+    let autoSlidePosition;
+
+    const currentCardIndex = () => Math.round(track.scrollLeft / Math.max(cardStep(), 1));
+
+    const goToCard = (index) => {
+      const lastIndex = cards.length - 1;
+      const nextIndex = index > lastIndex ? 0 : index < 0 ? lastIndex : index;
+      track.scrollTo({ left: nextIndex * cardStep(), behavior: "smooth" });
+    };
+
+    const stopAutoSlide = () => {
+      if (autoSlideFrame) window.cancelAnimationFrame(autoSlideFrame);
+      autoSlideFrame = undefined;
+      previousFrameTime = undefined;
+      autoSlidePosition = undefined;
+      track.classList.remove("is-auto-scrolling");
+    };
+
+    const startAutoSlide = () => {
+      if (prefersReducedMotion || cards.length < 2 || autoSlideFrame) return;
+      window.clearTimeout(restartTimer);
+      restartTimer = undefined;
+      track.classList.add("is-auto-scrolling");
+      autoSlidePosition = track.scrollLeft;
+
+      const moveGallery = (frameTime) => {
+        if (previousFrameTime === undefined) previousFrameTime = frameTime;
+        const elapsed = Math.min(frameTime - previousFrameTime, 48);
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        previousFrameTime = frameTime;
+
+        if (autoSlidePosition >= maxScroll - 1) {
+          autoSlidePosition = 0;
+        } else {
+          autoSlidePosition = Math.min(maxScroll, autoSlidePosition + (autoSlideSpeed * elapsed) / 1000);
+        }
+
+        track.scrollLeft = autoSlidePosition;
+        updateDots();
+        autoSlideFrame = window.requestAnimationFrame(moveGallery);
+      };
+
+      autoSlideFrame = window.requestAnimationFrame(moveGallery);
+    };
+
+    const restartAutoSlide = () => {
+      stopAutoSlide();
+      window.clearTimeout(restartTimer);
+      restartTimer = window.setTimeout(startAutoSlide, 1800);
+    };
+
     cards.forEach((_, index) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = `gallery-dot${index === 0 ? " active" : ""}`;
-      dot.setAttribute("aria-label", `Go to gallery image ${index + 1}`);
-      dot.addEventListener("click", () => track.scrollTo({ left: index * cardStep(), behavior: "smooth" }));
+      dot.setAttribute("aria-label", `Go to activities and events photo ${index + 1}`);
+      dot.addEventListener("click", () => {
+        track.scrollTo({ left: index * cardStep(), behavior: "smooth" });
+        restartAutoSlide();
+      });
       dotsContainer.appendChild(dot);
     });
 
-    previousButton.addEventListener("click", () => track.scrollBy({ left: -cardStep(), behavior: "smooth" }));
-    nextButton.addEventListener("click", () => track.scrollBy({ left: cardStep(), behavior: "smooth" }));
+    previousButton.addEventListener("click", () => {
+      goToCard(currentCardIndex() - 1);
+      restartAutoSlide();
+    });
+    nextButton.addEventListener("click", () => {
+      goToCard(currentCardIndex() + 1);
+      restartAutoSlide();
+    });
     track.addEventListener("scroll", updateDots, { passive: true });
     window.addEventListener("resize", updateDots, { passive: true });
 
     track.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") track.scrollBy({ left: -cardStep(), behavior: "smooth" });
-      if (event.key === "ArrowRight") track.scrollBy({ left: cardStep(), behavior: "smooth" });
+      if (event.key === "ArrowLeft") {
+        goToCard(currentCardIndex() - 1);
+        restartAutoSlide();
+      }
+      if (event.key === "ArrowRight") {
+        goToCard(currentCardIndex() + 1);
+        restartAutoSlide();
+      }
     });
+
+    track.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") stopAutoSlide();
+    });
+    track.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") startAutoSlide();
+    });
+    track.addEventListener("pointerdown", stopAutoSlide);
+    track.addEventListener("pointerup", restartAutoSlide);
+    track.addEventListener("pointercancel", restartAutoSlide);
+    track.addEventListener("focusin", stopAutoSlide);
+    track.addEventListener("focusout", (event) => {
+      if (!track.contains(event.relatedTarget)) startAutoSlide();
+    });
+
+    startAutoSlide();
   }
 
   const lightboxElement = document.getElementById("galleryLightbox");

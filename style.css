@@ -1085,6 +1085,11 @@ a {
   scroll-snap-type: x mandatory;
 }
 
+.gallery-track.is-auto-scrolling {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
 .gallery-track::-webkit-scrollbar {
   display: none;
 }
