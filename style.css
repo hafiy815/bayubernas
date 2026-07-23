@@ -33,6 +33,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep the activities showcase directly after the fleet and villa collections. */
+#main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+#home { order: 1; }
+#about { order: 2; }
+#albums { order: 3; }
+#gallery { order: 4; }
+#booking { order: 5; }
+#contact { order: 6; }
+
 body.nav-open {
   overflow: hidden;
 }

@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (track && dotsContainer) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const autoSlideSpeed = 12;
+    const autoSlideSpeed = 24;
     let autoSlideFrame;
     let restartTimer;
     let previousFrameTime;
